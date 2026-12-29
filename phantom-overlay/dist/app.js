@@ -8,6 +8,9 @@ let readinessCheck = 0;
 let cancelling = false;
 function updateGenerate() {
   byId("generate").disabled = pending || cancelling || !modelReady;
+  // A failed request has neither pending work nor a visible preview to discard.
+  byId("cancel").disabled = cancelling || requestDiscarded
+    || (!pending && byId("result").value === "");
 }
 async function checkReadiness() {
   const status = byId("model-status");

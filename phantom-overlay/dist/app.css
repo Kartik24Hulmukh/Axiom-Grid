@@ -1,1 +1,23 @@
-*{box-sizing:border-box}body{margin:0;background:#111827;color:#e5e7eb;font:14px system-ui}main{padding:22px}h1{margin:10px 0 0;font-size:28px}header p{color:#9ca3af;margin:6px 0 22px}.badge{color:#a5b4fc;font-size:10px;letter-spacing:2px}label{display:block;font-weight:600;margin-bottom:8px}textarea{width:100%;resize:vertical;background:#1f2937;border:1px solid #4b5563;border-radius:8px;padding:10px;color:#f9fafb;font:13px system-ui}textarea:focus,button:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}.muted,footer{font-size:11px;line-height:1.5;color:#9ca3af}.actions{display:flex;gap:8px;margin:14px 0}button{border:0;border-radius:7px;background:#6366f1;color:white;padding:10px 14px;font-weight:600;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}#cancel{background:#374151}#status{min-height:32px;color:#c7d2fe}footer{border-top:1px solid #374151;padding-top:12px;margin-top:16px}
+*{box-sizing:border-box}
+body{margin:0;background:#111827;color:#e5e7eb;font:14px system-ui}
+main{padding:22px;max-width:1200px;margin:auto}
+h1{margin:8px 0 0;font-size:28px}
+header p{color:#9ca3af;margin:4px 0 18px}
+.badge{color:#a5b4fc;font-size:10px;letter-spacing:2px}
+.readiness{display:flex;align-items:center;gap:18px;background:#1f2937;padding:12px 14px}
+.readiness>div{flex:1;min-width:0}
+#model-status{font-size:12px;line-height:1.5;margin:4px 0 0;overflow-wrap:anywhere}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+label{display:block;font-weight:600;margin-bottom:8px}
+textarea{width:100%;min-height:200px;resize:vertical;background:#1f2937;border:1px solid #4b5563;border-radius:8px;padding:10px;color:#f9fafb;font:13px/1.5 system-ui}
+textarea:focus,button:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}
+.muted,footer{font-size:11px;line-height:1.5;color:#9ca3af}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{border:0;border-radius:7px;background:#6366f1;color:white;padding:10px 12px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+#cancel,#clear-session,#retry-model{background:#374151}
+#retry-model{flex-shrink:0}
+#status{min-height:40px;color:#c7d2fe;line-height:1.5;overflow-wrap:anywhere;margin:12px 0}
+.copy-help{margin-top:12px}
+footer{border-top:1px solid #374151;padding-top:12px;margin-top:16px}
+@media(max-width:640px){main{padding:18px}.workspace{grid-template-columns:minmax(0,1fr);gap:16px}textarea{min-height:150px}.readiness{align-items:flex-start;gap:10px}#status{min-height:0}}

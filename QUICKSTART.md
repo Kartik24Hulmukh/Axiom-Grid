@@ -4,7 +4,7 @@
 
 - Rust 1.98.1 (pinned in `axiom-runtime/rust-toolchain.toml`).
 - Ollama installed and running on **127.0.0.1:11434** with a model already installed. Pick a model appropriate for your measured hardware; no download occurs automatically.
-- Optional desktop overlay: Node 22+, platform-specific Tauri 2 prerequisites. The native overlay has not been built or validated in this environment.
+- Optional desktop: the root Rust 1.88.0 toolchain pin and platform-specific Tauri 2 prerequisites. Node 22+ is needed for the JavaScript tests, not for the static frontend build. A Debian 12 X11 development build was exercised; other native profiles remain unqualified. See [the run](docs/DESKTOP_NATIVE_VALIDATION.md).
 
 ## Run the focused runtime (POSIX shell)
 
@@ -32,17 +32,19 @@ curl --noproxy '*' http://127.0.0.1:7437/materialize   -H "Authorization: Bearer
 
 Returns `suggestion`, Unicode scalar `char_count` and `word_count`. Review before copying. Input is limited to 16,000 Unicode characters / 64 KiB JSON; output to 256 KiB; one generation at a time; inference has a 90-second timeout. No text is saved by the focused runtime. Ollama's own storage/logging policy is outside this application's guarantee.
 
-## Desktop overlay (unverified native build)
+## Desktop development build
 
 Start the core above, then from a terminal that has the **same** IPC token:
 
 ```sh
-cd phantom-overlay
-npm ci
-RUSTUP_TOOLCHAIN=1.98.1 npm run dev
+# From the repository root, with the platform's Tauri prerequisites installed:
+cargo build --locked --manifest-path phantom-overlay/src-tauri/Cargo.toml
+./target/debug/phantom-overlay
 ```
 
-The overlay checks the authenticated readiness endpoint on startup, shows the exact configured model, and fails closed until the expected reported identity matches. Older name-only runtime responses are rejected as an incompatible protocol. Use **Retry check** after an explicit `ollama pull`. Paste the instruction and selected text, choose **Generate preview**, review, and manually copy. **Discard** hides the preview and rejects late results; it does not terminate inference already executing inside Ollama. No automatic insertion or ambient application capture is enabled. The native Ctrl+Space shortcut shows a hidden window and emits an internal `phantom:hotkey` event (also when already visible). The current foreground script does not subscribe to that event; it does not trigger generation. Use the visible **Generate preview** button. This describes inspected source, not observed platform hotkey behavior.
+The checked-in static frontend is bundled by Cargo; no npm dependency installation is required for this route. On Debian/Ubuntu, the native build requires `build-essential pkg-config libssl-dev libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev`. A real desktop session is required to open the window; the recorded worker run used Xvfb and Openbox, not a signed installer.
+
+The overlay checks the authenticated readiness endpoint on startup, shows the exact configured model, and fails closed until the expected reported identity matches. Older name-only runtime responses are rejected as an incompatible protocol. Use **Retry check** after an explicit `ollama pull`. Paste the instruction and selected text, choose **Generate preview**, review, and manually copy. **Discard** hides the preview and rejects late results; it does not confirm that inference already executing inside Ollama has stopped. No automatic insertion or ambient application capture is enabled. The native Ctrl+Space shortcut shows a hidden window and emits an internal `phantom:hotkey` event (also when already visible). The current foreground script does not subscribe to that event; it does not trigger generation. Use the visible **Generate preview** button. This describes inspected source, not observed platform hotkey behavior.
 
 The Tauri project still lives inside the inherited workspace and requires separate platform build validation before distribution. Bundling remains disabled. Do not ship unsigned inherited artifacts.
 
@@ -57,11 +59,13 @@ cargo clippy --locked --all-targets -- -D warnings
 
 From the repository root: `node --test phantom-overlay/tests/*.test.cjs`.
 
-The runtime Cargo test profile includes an exact-source desktop bridge integration
-target intended to compile without Tauri; compilation awaits exact-head CI. Its
+The runtime Cargo tests include exact-source desktop bridge integration targets
+that compiled and passed in the recorded worker run. Their
 loopback-mock lifecycle checks are not
 a native window, real-backend cancellation or offline qualification test.
 
 ## Privacy boundary
 
 The focused runtime sends supplied text only to the fixed loopback model endpoint, bypasses environment proxies and refuses redirects. This is not an OS-enforced network sandbox or enterprise zero-egress attestation. A compromised local process or model daemon remains in the threat model. The runtime supports per-user protected pairing; the environment token shown above is an explicit development override, not an enterprise credential-management recommendation. The `KAIRO_OFFLINE` environment flag does not enforce offline execution in this focused runtime; use independently configured and observed OS/network controls for that requirement.
+
+Stop a development runtime before `cargo test`: the current shutdown process test requires port 7437 to be free. This test precondition is independent of model readiness.

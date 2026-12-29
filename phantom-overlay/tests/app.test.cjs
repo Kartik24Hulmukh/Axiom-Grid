@@ -140,3 +140,21 @@ test('identity mismatch is actionable without claiming merely uninstalled', asyn
 test('successful readiness is reported identity, not attestation', async () => {
  const el=setup(async()=>'');await tick();assert.match(el('model-status').textContent,/not attestation/);
 });
+
+test('failed generation leaves no preview to discard; recovery restores the action', async () => {
+ let fail = true, finish;
+ const el = setup(() => fail ? Promise.reject(Error('backend absent')) : new Promise(r => {finish=r;}));
+ await tick(); el('context').value='Explicit input';
+ await el('generate').click();
+ assert.equal(el('result').value,'');
+ assert.equal(el('cancel').disabled,true,'No output or request remains to discard after a failure');
+ await el('retry-model').click();
+ assert.equal(el('cancel').disabled,true,'A model check does not create a discardable preview');
+ fail=false; const run=el('generate').click();
+ assert.equal(el('cancel').disabled,false,'Pending requests can still be discarded');
+ finish('Recovered suggestion'); await run;
+ assert.equal(el('cancel').disabled,false,'Completed previews can still be discarded');
+ await el('cancel').click();
+ assert.equal(el('cancel').disabled,true);
+ assert.equal(el('result').value,'');
+});
