@@ -10,9 +10,9 @@
     "windows": [
       {
         "title": "Axiom-Grid",
-        "width": 420,
-        "height": 620,
-        "resizable": false,
+        "width": 880,
+        "height": 700,
+        "resizable": true,
         "fullscreen": false,
         "decorations": true,
         "transparent": false,
@@ -21,7 +21,9 @@
         "contentProtected": false,
         "focus": true,
         "x": 40,
-        "y": 100
+        "y": 100,
+        "minWidth": 360,
+        "minHeight": 520
       }
     ],
     "security": {
