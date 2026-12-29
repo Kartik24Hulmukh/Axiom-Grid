@@ -68,10 +68,13 @@ cargo test --manifest-path axiom-runtime/Cargo.toml --locked
 cargo clippy --manifest-path axiom-runtime/Cargo.toml --locked --all-targets -- -D warnings
 ```
 
-Those Rust commands were not run in the implementation sandbox: Rust/Cargo and
-native SDKs are unavailable there. A configured CI job is not a verified CI result.
-See [latest continuation verdict](docs/CONTINUATION_VERDICT.md) for actual commands,
-results and unresolved gates for this branch.
+The focused Rust tests and lint, a compiled Linux desktop, and a real local-model
+workflow were run on a disposable Debian 12 X11 worker on 29 December 2026. See
+[native desktop validation](docs/DESKTOP_NATIVE_VALIDATION.md) for the exact scope,
+fixed defects and remaining gaps. This is not target-device, installer, offline or
+production qualification. A configured CI job is not a verified CI result.
+The [earlier continuation verdict](docs/CONTINUATION_VERDICT.md) records historical
+validation and unresolved gates, not this newer run.
 
 ## Focused preview requirements
 
